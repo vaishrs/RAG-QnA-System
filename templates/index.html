@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>RAG based Chatbot</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background: #f8f9fa; }
+        h1 { color: #0056b3; }
+        .container { max-width: 900px; margin: auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        form { margin: 20px 0; }
+        input[type="text"], input[type="file"] { width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #ccc; border-radius: 4px; }
+        input[type="submit"] { padding: 12px 24px; background: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer; }
+        input[type="submit"]:hover { background: #0056b3; }
+        .response { margin-top: 30px; padding: 15px; border-left: 4px solid #007bff; background: #f0f8ff; }
+        .message { color: green; font-weight: bold; }
+        .error { color: red; font-weight: bold; }
+        .section { margin: 30px 0; padding: 15px; border: 1px solid #ddd; border-radius: 6px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Chatbot (RAG + LLM)</h1>
+        <p>Upload reports, PDFs or text files and ask questions.</p>
+
+        <!-- Upload Section -->
+        <div class="section">
+            <h3>Upload Documents</h3>
+            <form method="POST" enctype="multipart/form-data">
+                <input type="file" name="file" accept=".pdf,.txt">
+                <input type="submit" value="Upload">
+            </form>
+            {% if message %}<p class="message">{{ message }}</p>{% endif %}
+            {% if error %}<p class="error">{{ error }}</p>{% endif %}
+            <form method="POST">
+                <input type="hidden" name="clear" value="true">
+                <input type="submit" value="Clear All Documents" style="background: #dc3545; margin-top: 10px;">
+            </form>
+        </div>
+
+        <!-- Question Section -->
+        <div class="section">
+            <h3>Ask a Question</h3>
+            <form method="POST">
+                <input type="text" name="question" placeholder="e.g., How is ML used in player injury prediction?" autocomplete="off">
+                <input type="submit" value="Ask">
+            </form>
+        </div>
+
+        {% if question %}
+            <div class="response">
+                <strong>Question:</strong> {{ question }}<br><br>
+                <strong>Answer:</strong><br>{{ answer | replace('\n', '<br>') | safe }}
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
